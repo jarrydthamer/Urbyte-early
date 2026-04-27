@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urbyte — Something's Coming</title>
+  <meta name="description" content="A new kind of reward is coming to Australia. Get in early." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; background: #0A0E1A; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+    a { text-decoration: none; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-logo img { width: 40px; height: 40px; border-radius: 8px; }
+    .nav-logo span { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+    .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 20px 60px; }
+    .badge { display: inline-block; background: rgba(0,201,255,0.1); border: 1px solid rgba(0,201,255,0.3); border-radius: 50px; padding: 6px 18px; font-size: 13px; color: #00C9FF; margin-bottom: 32px; font-weight: 500; letter-spacing: 0.5px; }
+    .glow-ring { width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(0,119,255,0.3) 0%, rgba(0,201,255,0.05) 60%, transparent 80%); border: 1px solid rgba(0,201,255,0.2); display: flex; align-items: center; justify-content: center; margin: 0 auto 40px; animation: pulse 3s ease-in-out infinite; }
+    .glow-ring img { width: 56px; height: 56px; border-radius: 12px; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(0,201,255,0.2); } 50% { box-shadow: 0 0 40px 20px rgba(0,119,255,0.1); } }
+    h1 { font-size: clamp(36px, 6vw, 72px); font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 24px; max-width: 700px; }
+    .gradient-text { background: linear-gradient(135deg, #00C9FF, #0077FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 20px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 16px; max-width: 560px; }
+    .hero-sub-2 { font-size: 16px; color: rgba(255,255,255,0.35); line-height: 1.7; margin-bottom: 48px; max-width: 480px; }
+    .stat-strip { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 56px; }
+    .stat-item { text-align: center; }
+    .stat-item .num { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, #00C9FF, #0077FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-item .label { color: rgba(255,255,255,0.35); font-size: 12px; margin-top: 4px; max-width: 140px; line-height: 1.5; }
+    .dbu-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,201,255,0.08); border: 1px solid rgba(0,201,255,0.2); border-radius: 50px; padding: 10px 20px; font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 56px; }
+    .dbu-pill strong { color: #00C9FF; }
+    .waitlist-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 48px 40px; width: 100%; max-width: 480px; }
+    .waitlist-box h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .waitlist-box .sub { color: rgba(255,255,255,0.45); margin-bottom: 28px; font-size: 15px; line-height: 1.6; }
+    form { display: flex; flex-direction: column; gap: 12px; }
+    input { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px 18px; color: #fff; font-size: 15px; outline: none; font-family: inherit; width: 100%; }
+    input::placeholder { color: rgba(255,255,255,0.35); }
+    input:focus { border-color: rgba(0,201,255,0.4); }
+    button[type=submit] { background: linear-gradient(135deg, #00C9FF, #0077FF); color: #fff; padding: 16px; border-radius: 50px; font-weight: 700; font-size: 16px; border: none; cursor: pointer; margin-top: 4px; box-shadow: 0 8px 32px rgba(0,119,255,0.4); font-family: inherit; transition: opacity 0.2s; }
+    button[type=submit]:hover { opacity: 0.9; }
+    .privacy-note { color: rgba(255,255,255,0.22); font-size: 12px; margin-top: 14px; line-height: 1.6; text-align: center; }
+    .privacy-note a { color: rgba(255,255,255,0.4); text-decoration: underline; }
+    .error { color: #FF6B6B; font-size: 13px; }
+    .success { text-align: center; padding: 20px 0; }
+    .success .emoji { font-size: 56px; margin-bottom: 20px; }
+    .success h2 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+    .success p { color: rgba(255,255,255,0.5); font-size: 16px; line-height: 1.7; }
+    .teaser-stats { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; padding: 56px 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .teaser-stat { text-align: center; }
+    .teaser-stat .num { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #00C9FF, #0077FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .teaser-stat .label { color: rgba(255,255,255,0.4); font-size: 13px; margin-top: 4px; max-width: 160px; }
+    footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 32px 20px; text-align: center; }
+    .footer-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
+    .footer-logo img { width: 26px; height: 26px; border-radius: 6px; }
+    .footer-logo span { font-weight: 700; font-size: 15px; }
+    footer p { color: rgba(255,255,255,0.25); font-size: 12px; }
+    footer .links { margin-top: 6px; }
+    footer .links a { color: rgba(255,255,255,0.35); font-size: 12px; text-decoration: underline; margin: 0 8px; }
+    @media (max-width: 600px) { nav { padding: 16px 20px; } .waitlist-box { padding: 32px 24px; } .teaser-stats { gap: 32px; } .stat-strip { gap: 24px; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">
+      <img src="https://media.base44.com/images/public/69b4b3be3eb13fdbcb5a0228/e48e35fdf_generated_image.png" alt="Urbyte" />
+      <span>Urbyte</span>
+    </div>
+    <a href="#waitlist" style="background: linear-gradient(135deg, #00C9FF, #0077FF); color: #fff; padding: 10px 24px; border-radius: 50px; font-weight: 600; font-size: 14px;">Get Early Access</a>
+  </nav>
+  <div class="hero">
+    <div class="badge">🇦🇺 Coming to Australia</div>
+    <div class="glow-ring">
+      <img src="https://media.base44.com/images/public/69b4b3be3eb13fdbcb5a0228/e48e35fdf_generated_image.png" alt="Urbyte" />
+    </div>
+    <h1>Australians are owed.<br/><span class="gradient-text">We're collecting.</span></h1>
+    <p class="hero-sub">Every month, billions of dollars in value sit unclaimed by everyday Australians. Urbyte turns that into something real — DBUs you can spend, cash out, or donate to charity.</p>
+    <p class="hero-sub-2">We're not ready to show you how just yet. But the numbers speak for themselves.</p>
+    <div class="stat-strip">
+      <div class="stat-item">
+        <div class="num">$9.6B</div>
+        <div class="label">in value left on the table by Australians annually</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">28M+</div>
+        <div class="label">Australian mobile subscribers paying for more than they use</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">55GB</div>
+        <div class="label">average monthly value left unclaimed per person</div>
+      </div>
+    </div>
+    <div class="dbu-pill">
+      💎 <strong>DBUs</strong> — spend, cash out, or donate to charity
+    </div>
+    <div class="waitlist-box" id="waitlist">
+      <div id="form-container">
+        <h2>Get early access</h2>
+        <p class="sub">Join the waitlist. Be first to know when we launch — and lock in founding member rates.</p>
+        <form id="waitlist-form">
+          <input type="text" id="name" placeholder="Your name" required />
+          <input type="email" id="email" placeholder="Email address" required />
+          <input type="tel" id="mobile" placeholder="Mobile number (optional)" />
+          <p id="form-error" class="error" style="display:none;"></p>
+          <button type="submit">Secure my spot →</button>
+        </form>
+        <p class="privacy-note">No spam, ever. Your data is protected under the Australian Privacy Act 1988. <a href="https://urbyte.com.au/privacy" target="_blank">Privacy Policy</a></p>
+      </div>
+      <div id="success-container" class="success" style="display:none;">
+        <div class="emoji">🎉</div>
+        <h2>You're on the list.</h2>
+        <p>We'll be in touch when it's time. Keep an eye on your inbox — you won't want to miss this.</p>
+      </div>
+    </div>
+  </div>
+  <div class="teaser-stats">
+    <div class="teaser-stat">
+      <div class="num">100%</div>
+      <div class="label">Australian built and owned</div>
+    </div>
+    <div class="teaser-stat">
+      <div class="num">$0</div>
+      <div class="label">Cost to join the waitlist</div>
+    </div>
+    <div class="teaser-stat">
+      <div class="num">5+</div>
+      <div class="label">Australian charities supported at launch</div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">
+      <img src="https://media.base44.com/images/public/69b4b3be3eb13fdbcb5a0228/e48e35fdf_generated_image.png" alt="Urbyte" />
+      <span>Urbyte</span>
+    </div>
+    <p>© 2025 Urbyte Pty Ltd ACN 692 885 019. All rights reserved.</p>
+    <div class="links">
+      <a href="https://urbyte.com.au/privacy" target="_blank">Privacy Policy</a>
+      <a href="https://urbyte.com.au/terms" target="_blank">Terms & Conditions</a>
+      <a href="mailto:information@[urbyte.com](https://urbyte.com).au">Contact</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('waitlist-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type=submit]');
+      const err = document.getElementById('form-error');
+      btn.textContent = 'Joining...';
+      btn.disabled = true;
+      err.style.display = 'none';
+      try {
+        const res = await fetch('https://sage-cb5a0228.base44.app/functions/joinWaitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            mobile: document.getElementById('mobile').value.trim(),
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Something went wrong');
+        document.getElementById('form-container').style.display = 'none';
+        document.getElementById('success-container').style.display = 'block';
+      } catch(err2) {
+        err.textContent = [err2.me](https://err2.me)ssage;
+        err.style.display = 'block';
+        btn.textContent = 'Secure my spot →';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
